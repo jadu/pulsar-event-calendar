@@ -5,11 +5,9 @@
 'use strict';
 
 import $ from 'jquery';
-import moment from 'moment';
 import 'moment/locale/en-au';
 import 'moment/locale/en-gb';
-import 'moment-recur';
-window.moment = require('moment-recur')
+window.moment = require('moment-recur');
 window._ = require('underscore');
 import 'clndr';
 
@@ -47,17 +45,17 @@ class EventCalendar {
 
     /**
      * Initalises the event calendar providing the correct markup is present within the DOM (as per README.md).
-     * 
-     * Example usage: 
+     *
+     * Example usage:
      *  eventCalendar.init({
      *      startDate: '2019-07-04',
      *      endDate:   '2020-07-04'
      * })
-     * 
-     * @param {string} startDate Specifies the month and year which will be initially focused by the calendar, dates 
-     * before this will not be interactive. Will default to the user's current date if not supplied or is null 
+     *
+     * @param {string} startDate Specifies the month and year which will be initially focused by the calendar, dates
+     * before this will not be interactive. Will default to the user's current date if not supplied or is null
      * (format: YYYY-MM-DD)
-     * @param {string} endDate Specififies the end of dates made available to the user. Defaults to 
+     * @param {string} endDate Specififies the end of dates made available to the user. Defaults to
      * startDate + 15 years if not supplied. (format: YYYY-MM-DD)
      * @param {array} events An array of simple dates that should be highlighted in the calendar as selected
      *
@@ -72,7 +70,7 @@ class EventCalendar {
 
         if (typeof _self.$html === 'undefined' || !_self.$html.length) {
             throw new Error('$html must be passed to EventCalendar');
-        }   
+        }
 
         let $container = _self.$html.find('.js-event-calendar');
 
@@ -84,9 +82,9 @@ class EventCalendar {
          _self.setLocale(options.locale);
 
         /**
-         * It's possible to provide conflicting start dates via startDate init option and startDateField.val, 
+         * It's possible to provide conflicting start dates via startDate init option and startDateField.val,
          * they will be used in this priority order:
-         * 
+         *
          *  1. startDateField.val (visible to the user in the UI so takes priority)
          *  2. startDate
          *  3. today
@@ -104,9 +102,9 @@ class EventCalendar {
         }
 
         /**
-         * It's possible to provide conflicting end dates via endDate init option and endDateField.val, 
+         * It's possible to provide conflicting end dates via endDate init option and endDateField.val,
          * they will be used in this priority order:
-         * 
+         *
          *  1. endDateField.val (visible to the user in the UI so takes priority)
          *  2. endDate
          *  3. startDate + 15 years
@@ -198,14 +196,14 @@ class EventCalendar {
                             <% var daysLeadingZero = days[d].day < 10 ? '0' + days[d].day : days[d].day; %>
                             <td class='<%= days[d].classes %>'>
                             <% if (days[d].day.length != 0) { %>
-                                <button 
-                                    type='button' 
-                                    class='day-contents' 
-                                    data-day="<%= year %>-<%= monthNumerical %>-<%= daysLeadingZero %>" 
+                                <button
+                                    type='button'
+                                    class='day-contents'
+                                    data-day="<%= year %>-<%= monthNumerical %>-<%= daysLeadingZero %>"
                                     aria-label="<% if (days[d].classes.indexOf('selected') !== -1) { %><%= ariaStartDate %><% } else if (days[d].classes.indexOf('event') !== -1) { %><%= ariaSelected %><% } %> <%= days[d].day %> <%= month %>, <%= year %>.<% if (days[d].classes.indexOf('selected') === -1 && days[d].classes.indexOf('event') === -1) { %> <%= ariaUnselected %><% } %>"
-                                    <% 
-                                        if (days[d].classes.indexOf('inactive') !== -1 && 
-                                        days[d].classes.indexOf('selected') === -1) { 
+                                    <%
+                                        if (days[d].classes.indexOf('inactive') !== -1 &&
+                                        days[d].classes.indexOf('selected') === -1) {
                                     %> disabled<% } %>
                                 >
                                     <%= days[d].day %>
@@ -295,7 +293,7 @@ class EventCalendar {
             _self.setEndDateMinimum();
             _self.$endDateField.on('change', _self.changeEndDate.bind(_self));
         }
-        
+
         // If datesToAdd or datesToDel have been passed as an init() option, trigger a paint to style them
         if (_self.clndr.options.extras.datesToAdd.length || _self.clndr.options.extras.datesToDel.length) {
             _self.paintMonth(moment(clndrSelected, _self.dateFormatInternal));
@@ -319,7 +317,7 @@ class EventCalendar {
         let _self = this,
             pattern = _self.$patternField.val();
 
-        // Toggle visibility of endDate field by showing/hiding it's container (based on Pulsar markup) 
+        // Toggle visibility of endDate field by showing/hiding it's container (based on Pulsar markup)
         if (typeof _self.$endDateFieldContainer !== 'undefined') {
             if (pattern === '1day') {
                 _self.$endDateFieldContainer.hide();
@@ -344,8 +342,8 @@ class EventCalendar {
             // Choose the weekday based on the startDate, only if weekdays have not been supplied on init()
             if (!_self.originalWeekdays.length) {
                 let day = moment(_self.clndr.options.constraints.startDate, _self.dateFormatInternal).day(),
-                    dayNo = day != 0 ? day : 7; 
-                
+                    dayNo = day != 0 ? day : 7;
+
                 _self.$html.find('[name="ercal-weekdays"][value="' + dayNo + '"]').prop('checked', true);
             }
 
@@ -353,7 +351,7 @@ class EventCalendar {
             _self.toggleWeekday();
         }
         else {
-            _self.$html.find('[name="ercal-weekdays"]').prop('checked', false); 
+            _self.$html.find('[name="ercal-weekdays"]').prop('checked', false);
             _self.$weekdayPicker.hide();
         }
 
@@ -396,7 +394,7 @@ class EventCalendar {
         let _self = this,
             pattern = _self.$patternField.val(),
             weekdays = [];
-            
+
         _self.$html.find('[name="ercal-weekdays"]:checked').map(function() {
             weekdays.push($(this).val());
         });
@@ -406,16 +404,16 @@ class EventCalendar {
     }
 
     /**
-     * Fired when a day is clicked, and chooses which actions should be performed based on the classes present on the 
+     * Fired when a day is clicked, and chooses which actions should be performed based on the classes present on the
      * button's parent `<td>`.
-     * 
+     *
      * @param {jquery} target The day being clicked
-     * 
+     *
      * States:
      *      1. Netural      - The default state of the button
      *      2. To Repeat    - Defined by the recurrence pattern, to be added to the list of selected dates when saved
      *      3. To Add       - Defined by user selection, to be added to the list of selected dates when saved
-     *      4. To Delete    - Defined by user selection, To be removed from the list of selected dates when saved, 
+     *      4. To Delete    - Defined by user selection, To be removed from the list of selected dates when saved,
      *                          or to prevent a pattern taking effect on this date
      *      5. Selected     - The start date for the recurrence pattern
      */
@@ -430,13 +428,13 @@ class EventCalendar {
         if ($elem.hasClass('inactive') || $elem.hasClass('selected')) {
             return;
         }
-    
+
         // If a date is selected
         if ($elem.hasClass('event')) {
             if ($elem.hasClass('event-del')) {
                 // Restore initial styling by removing it from the datesToDel collection
                 _self.clndr.options.extras.datesToDel = datesToDel.filter(EventCalendar.doesNotMatchDate.bind(this, date));
-            } 
+            }
             else {
                 // Set it to [4. To Delete] by adding it to the datesToDel collection
                 datesToDel.push(date);
@@ -465,16 +463,16 @@ class EventCalendar {
                 if ($elem.hasClass('event-del')) {
                     // Remove it from the datesToDel collection
                     _self.clndr.options.extras.datesToDel = datesToDel.filter(EventCalendar.doesNotMatchDate.bind(this, date));
-                } 
+                }
                 else {
                     // Set it to [4. To Delete] by adding it to the datesToDel collection
                     datesToDel.push(date);
                 }
             }
             // If the button is currently [1. Neutral]
-            else if ( 
-                !$elem.hasClass('event-add') 
-                && !$elem.hasClass('event-del') 
+            else if (
+                !$elem.hasClass('event-add')
+                && !$elem.hasClass('event-del')
                 && !$elem.hasClass('selected')
             ) {
                 // Set it to [3. To Add]
@@ -495,7 +493,7 @@ class EventCalendar {
     /**
      * Takes the value of the pattern dropdown and generates a recur pattern based on the selected start date.
      * The pattern is saved and used when painting each month.
-     * 
+     *
      * @param {string} pattern The type of pattern to be applied
      * @param {array} weekdays A list of selected weekdays (numbered 0 through 6) to be used for the 'weekdays' pattern.
      */
@@ -532,7 +530,7 @@ class EventCalendar {
     /**
      * Calculates the dates within the currently viewed month which should be painted by the recurrence pattern, and paints
      * or unpaints them according to the `method`. The pattern will be retrieved from the clndr instance.
-     * 
+     *
      * @param {string} method `repeat-on` will paint the dates, `clear` will unpaint them
      */
     paintRepeatPattern (method) {
@@ -540,7 +538,7 @@ class EventCalendar {
             paintMethod = method ? method : 'repeat-on',
             repeatEnd = (moment(_self.clndr.options.constraints.endDate, _self.dateFormatInternal).isBefore(_self.clndr.intervalEnd)) ? _self.clndr.options.constraints.endDate : moment(_self.clndr.intervalEnd).format(_self.dateFormatInternal),
             recurDatesThisMonth = [];
-            
+
         // It's not currently possible to do a `recur on x weekdays every y weeks` compound rule with moment-recur, so
         // we calculate a fortnightly repeat, and a `weekly on x weekdays` and then compare the week numbers to get the
         // desired dates.
@@ -602,17 +600,17 @@ class EventCalendar {
     }
 
     /**
-     * Triggered when navigating through or making any changes to the calendar. Takes the dates stored in the 
+     * Triggered when navigating through or making any changes to the calendar. Takes the dates stored in the
      * `datesToAdd` and `datesToDel` arrays as well as the currently stored recurrence pattern and paints the dates
      * appropriately. Also triggers the updating of the review panel when finished.
-     * 
+     *
      * @param {moment} month A moment object representing the currently viewed month
      * @param {string} method `repeat-on` will paint the dates, `clear` will unpaint them
      */
     paintMonth (month, method) {
         let _self = this,
             $today = _self.clndr.element.find('[data-day="' + _self.clndr.options.constraints.startDate + '"]');
-        
+
         // Store currently viewed month, used when changing endDate to check if we need to refocus the calendar
         _self.currentCalendarMonth = month;
 
@@ -652,7 +650,7 @@ class EventCalendar {
 
     /**
      * Style a date which should be added to the list of active dates
-     * 
+     *
      * @param {moment} target The date to style
      */
     styleToAdd (target) {
@@ -670,7 +668,7 @@ class EventCalendar {
 
     /**
      * Make screen readers announce the `message` by updating a hidden aria-live region within the template
-     * 
+     *
      * @param {string} message The text to be announced by the screen reader
      */
     updateLiveRegion (message) {
@@ -686,7 +684,7 @@ class EventCalendar {
 
     /**
      * Style a date which should be removed from the list of active dates
-     * 
+     *
      * @param {moment} target The date to style
      */
     styleToDel (target) {
@@ -705,7 +703,7 @@ class EventCalendar {
 
     /**
      * Style a date which will be affected by the recurrence pattern and added to the list of active dates
-     * 
+     *
      * @param {moment} target The date to style
      */
     styleRepeatOn (target) {
@@ -719,7 +717,7 @@ class EventCalendar {
 
     /**
      * Remove styling from a date and reset it to the 'neutral' state
-     * 
+     *
      * @param {moment} target The date to style
      */
     styleClear (target) {
@@ -756,11 +754,11 @@ class EventCalendar {
             $elemParent.removeClass('event-add event-del event-repeat');
         });
     }
-    
+
     /**
      * Updates the review panel to detail the number of exceptions being applied outside of any recurrence pattern. Controls
      * the visibility of certain elements and updates text counters.
-     * 
+     *
      * Triggered by the paintMonth() method.
      */
     updateReview () {
@@ -797,7 +795,7 @@ class EventCalendar {
     }
 
     /**
-     * Reverts all user changes to their initial state (when the calendar was initialised) and return the user to the 
+     * Reverts all user changes to their initial state (when the calendar was initialised) and return the user to the
      * initial view the calendar was loaded on (either `today` or the `startDate`).
      */
     resetCalendar () {
@@ -870,7 +868,7 @@ class EventCalendar {
     /**
      * Fired when the startDateField changes and re-renders the calendar to start at the new startDate, removes any
      * out-of-bounds dates from the datesToAdd / datesToDel arrays and repaints the month.
-     * 
+     *
      * Clearing the startDateField will cause the calendar to be reset to the original start date.
      */
     changeStartDate () {
@@ -885,7 +883,7 @@ class EventCalendar {
 
         // Make dates before the new start date inactive
         _self.clndr.options.constraints.startDate = moment(newStartDate, _self.localeFormat).format(_self.dateFormatInternal);
-        
+
         // Navigate to the month/year for the new start date
         _self.clndr
             .setYear(newStartDateMoment.year())
@@ -1042,7 +1040,7 @@ class EventCalendar {
     /**
      * Sets the global moment locale, and the locale date format based on the option.locale setting.
      * Sets to en-gb if none supplied.
-     * 
+     *
      * @param {string} locale The locale to set (en, en-gb, en-us, en-au)
      */
     setLocale (locale) {
@@ -1075,7 +1073,7 @@ class EventCalendar {
     /**
      * Checks the current format of `date` and reformats it as _self.localeFormat (probably YYYY-MM-DD) for internal
      * use within the CLNDR.
-     * 
+     *
      * @param {string} date The date to convert
      */
     internalDate (date) {
@@ -1094,14 +1092,14 @@ class EventCalendar {
         if (typeof date === 'undefined' || !date.length) {
             return moment(_self.today, _self.dateFormatInternal).format(_self.localeFormat);
         }
-        
+
         // Otherwise, reformat the date
         return moment(date, _self.localeFormat).format(_self.dateFormatInternal);
     }
 
     /**
      * Pluralises a string given a quantity of 'things'.
-     * 
+     *
      * @param {string} noun The word to pluralise
      * @param {integer} quantity The quantity to determine whether to pluralise
      */
@@ -1111,7 +1109,7 @@ class EventCalendar {
 
     /**
      * Check whether the date of the month for `date` is before `dateToCompareTo`
-     * 
+     *
      * @param {moment} dateToCompareTo Haystack
      * @param {moment} date Needle
      */
@@ -1121,7 +1119,7 @@ class EventCalendar {
 
     /**
      * Check whether the date of the month for `date` is after `dateToCompareTo`
-     * 
+     *
      * @param {moment} dateToCompareTo Haystack
      * @param {moment} date Needle
      */
@@ -1131,17 +1129,17 @@ class EventCalendar {
 
     /**
      * Check whether `date` is in the same month as `dateToCompareTo`
-     * 
+     *
      * @param {moment} dateToCompareTo Haystack
      * @param {moment} date Needle
      */
     static isInMonth (dateToCompareTo, date) {
         return date.month() === dateToCompareTo.month();
     }
-    
+
     /**
      * Check whether `date` is in the same year as `dateToCompareTo`
-     * 
+     *
      * @param {moment} dateToCompareTo Haystack
      * @param {moment} date Needle
      */
@@ -1151,7 +1149,7 @@ class EventCalendar {
 
     /**
      * Check whether two moment instances are not the same date
-     * 
+     *
      * @param {moment} a Haystack
      * @param {moment} b Needle
      */
@@ -1160,4 +1158,4 @@ class EventCalendar {
     }
 }
 
-module.exports = EventCalendar;
+export default EventCalendar;
