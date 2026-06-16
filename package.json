@@ -1,5 +1,5 @@
 {
-  "version": "1.0.2",
+  "version": "2.0.0",
   "name": "pulsar-event-calendar",
   "description": "Given a list of selected events, allow the user to add and/or remove other dates.",
   "homepage": "https://github.com/jadu/pulsar-event-calendar",
@@ -32,13 +32,13 @@
     "test": "npm run mocha"
   },
   "dependencies": {
-    "clndr": "^1.4.7",
+    "clndr": "^1.5.1",
     "font-awesome": "^4.7.0",
-    "jquery": "~1",
+    "jquery": "^3.6.0",
     "later": "^1.2.0",
-    "moment": "^2.15.2",
+    "moment": "^2.29.4",
     "moment-recur": "^1.0.7",
-    "underscore": "^1.9.1"
+    "underscore": "^1.13.1"
   },
   "devDependencies": {
     "babel-core": "^6.26.3",
@@ -47,11 +47,12 @@
     "babelify": "^7.3.0",
     "browserify": "^11.2.0",
     "chai": "^2.3.0",
+    "dart-sass": "^1.25.0",
     "growl": ">=1.10.0",
-    "grunt": "^1.0.3",
+    "grunt": "^1.5.2",
     "grunt-browserify": "^5.0.0",
     "grunt-contrib-watch": "^1.0.0",
-    "grunt-sass": "^1.1.0",
+    "grunt-sass": "^3.1.0",
     "jshint": "^2.8.0",
     "matchdep": "^2.0.0",
     "minimatch": ">=3.0.2",

@@ -9,6 +9,7 @@ import moment from 'moment';
 import 'moment/locale/en-au';
 import 'moment/locale/en-gb';
 import 'moment-recur';
+window.moment = require('moment-recur')
 window._ = require('underscore');
 import 'clndr';
 
@@ -181,7 +182,7 @@ class EventCalendar {
                     </div>
                 </div>
                 <span class="js-ercal-status hide" role="alert" aria-live="polite"></span>
-                <table id='event-calendar' class='clndr-table' border='0' cellspacing='0' cellpadding='0'>
+                <table id='event-calendar' class='clndr-table'>
                     <thead>
                         <tr class='header-days'>
                         <% for (var i = 0; i < daysOfTheWeek.length; i++) { %>
@@ -572,6 +573,19 @@ class EventCalendar {
                 .startDate(_self.clndr.options.constraints.startDate)
                 .endDate(repeatEnd)
                 .all();
+        }
+
+        // Due to a bug in moment-recur, we need to manually strip any incorrect
+        // dates supplied by the .every(1).months() pattern
+        if (_self.$patternField.val() === 'monthByDate') {
+            let date = moment(_self.clndr.options.constraints.startDate).date();
+
+            // Remove dates which don't have the same date of the month
+            let filteredRecurDatesThisMonth = recurDatesThisMonth.filter(function(recurrence) {
+                return date === recurrence.date();
+            });
+
+            recurDatesThisMonth = filteredRecurDatesThisMonth;
         }
 
         $.each(recurDatesThisMonth, function() {
@@ -1041,6 +1055,15 @@ class EventCalendar {
         } else {
             // Set the locale.
             moment.locale(locale);
+        }
+
+        // if Australian locale, force first day of week to start on Monday to work around this known issue:
+        // https://github.com/moment/moment/issues/5890
+        if (locale.toLowerCase() === 'en-au') {
+            moment.updateLocale('en-au', { week: {
+                dow: 1, // First day of week is Monday
+                doy: 7  // First week of year must contain 1 January (7 + 1 - 1)
+            }});
         }
 
         // If we're using US localisation, dates will be formatted as MM/DD/YYYY in the UI.
